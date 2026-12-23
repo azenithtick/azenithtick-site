@@ -6,17 +6,12 @@
   <title>AzenithTick Research</title>
   <meta
     name="description"
-    content="AzenithTick Research — Deterministic L3 limit order book verification & quantitative systems."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
+    content="Independent research on AI coding agents and deterministic limit order book verification. Explore a FIFO failure and reproduce a benchmark run."
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="is-loading">
+<body>
+  <script>document.body.classList.add("is-loading", "has-js")</script>
   <!-- Monochrome Opening Curtain -->
   <div class="intro-curtain" id="introCurtain" aria-hidden="true">
     <div class="intro-core">
@@ -41,10 +36,11 @@
         </svg>
         <span>AZENITHTICK</span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#capabilities">SYSTEMS</a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="primary" class="nav-toggle">MENU</button>
+      <nav id="primary" class="site-nav" aria-label="Primary">
+        <a href="#research">RESEARCH</a>
         <a href="#benchmark">BENCHMARK</a>
-        <a href="#contact">CONTACT</a>
+        <a href="#about">ABOUT</a>
         <a
           class="nav-btn"
           href="https://github.com/azenithtick"
@@ -56,38 +52,32 @@
   </header>
 
   <main id="top">
-    <!-- Band 1: Stark Black Hero + Live Monochrome L3 Book UI -->
+    <!-- Band 1: Stark Black Hero + Synthetic Monochrome Book UI -->
     <section class="band band-dark hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal-hero">QUANTITATIVE VERIFICATION RESEARCH</p>
+          <p class="eyebrow reveal-hero">INDEPENDENT QUANTITATIVE RESEARCH</p>
           <h1 class="hero-title reveal-hero">
-            Deterministic L3<br />Order Book<br />Verification.
+            Verifiable AI<br />for Quantitative<br />Systems.
           </h1>
           <p class="hero-lead reveal-hero">
-            Fixed-point matching oracles &amp; causal backtest harnesses.
+            Can AI agents speed up a matching engine without changing which orders get filled?
           </p>
           <div class="hero-actions reveal-hero">
-            <a
-              class="btn btn-light"
-              href="https://github.com/azenithtick/lob-verify-bench"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>LOB-VERIFY-BENCH</span>
-              <span aria-hidden="true">&#8599;</span>
+            <a class="btn btn-light" href="#research">
+              <span>EXPLORE RESEARCH</span><span aria-hidden="true">&#8595;</span>
             </a>
             <a class="btn btn-outline-light" href="#benchmark">
-              <span>SPECIFICATIONS</span>
+              <span>VIEW BENCHMARK</span>
             </a>
           </div>
         </div>
 
-        <!-- Live Monochrome L3 Order Book Widget -->
-        <div class="lob-widget reveal-hero" aria-label="Deterministic L3 Limit Order Book Visualization">
+        <!-- Synthetic Monochrome Order Book Widget -->
+        <div class="lob-widget reveal-hero" role="group" aria-label="Synthetic depth animation, separate from the recorded benchmark">
           <div class="lob-head">
-            <span class="mono-xs">L3 ORACLE // SEED 42</span>
-            <span class="live-badge"><i class="pulse-dot"></i>FIXED-POINT</span>
+            <span class="mono-xs">SYNTHETIC DEPTH DEMO</span>
+            <span class="live-badge"><i class="pulse-dot"></i>8 LEVELS</span>
           </div>
 
           <div class="lob-col-head">
@@ -107,21 +97,23 @@
           <div class="lob-rows" id="lobBids"></div>
 
           <div class="lob-invariants">
-            <span class="inv-pill"><i>&#10003;</i>NO-CROSS</span>
-            <span class="inv-pill"><i>&#10003;</i>CONSERVED</span>
-            <span class="inv-pill"><i>&#10003;</i>FIFO</span>
-            <span class="inv-pill"><i>&#10003;</i>CAUSAL</span>
+            <span class="inv-pill"><i class="shade shade-ask"></i>ASKS</span>
+            <span class="inv-pill"><i class="shade"></i>BIDS</span>
+            <span class="inv-pill">SEED 42</span>
+            <button type="button" class="inv-pill" id="pauseDepth">PAUSE</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Band 2: Stark White Icon-Driven Capabilities -->
-    <section id="capabilities" class="band band-light">
+    <section id="research" class="band band-light">
+      <span id="capabilities" aria-hidden="true"></span>
       <div class="container">
         <div class="band-head reveal">
-          <span class="eyebrow-dark">01 // ARCHITECTURE</span>
-          <h2>Core Verification Primitives</h2>
+          <span class="eyebrow-dark">01 // RESEARCH</span>
+          <h2>Order Book Verification</h2>
+          <p class="research-text">A faster simulator can give the right price and still fill the wrong order. We compare queues and trades against a reference engine. Then we replay shorter histories to see if later events changed earlier signals.</p>
         </div>
 
         <div class="primitive-grid">
@@ -135,7 +127,7 @@
               </svg>
             </div>
             <h3>Prefix Causality</h3>
-            <span class="metric-tag">0 LOOK-AHEAD</span>
+            <span class="metric-tag">PREFIX REPLAY</span>
           </article>
 
           <article class="primitive-card reveal">
@@ -147,7 +139,7 @@
               </svg>
             </div>
             <h3>L3 FIFO Oracle</h3>
-            <span class="metric-tag">INT-TICK EXACT</span>
+            <span class="metric-tag">INTEGER TICKS</span>
           </article>
 
           <article class="primitive-card reveal">
@@ -159,7 +151,7 @@
               </svg>
             </div>
             <h3>Volume Conservation</h3>
-            <span class="metric-tag">ZERO DRIFT</span>
+            <span class="metric-tag">QUANTITY CHECKS</span>
           </article>
 
           <article class="primitive-card reveal">
@@ -173,6 +165,36 @@
             <span class="metric-tag">JSON TRACE</span>
           </article>
         </div>
+
+        <article class="note reveal" id="note-01">
+          <div class="note-text">
+            <span class="eyebrow-dark">ENGINEERING NOTE 01  //  22 DEC 2026</span>
+            <h3>The final book hides a queue error.</h3>
+            <p>Two bids arrive at the same price, A before B. When A doubles in size, this benchmark’s rule moves it behind B. A faulty engine leaves it in front.</p>
+            <p>Cancel A and both books look identical. Sell one unit instead and a different order gets the trade.</p>
+            <a class="contact-item" href="https://github.com/azenithtick/lob-verify-bench/blob/bb11e3012ea956e17da05186321498120d1ed9cd/tests/test_trajectory.py" target="_blank" rel="noopener noreferrer">VIEW ORIGINAL TEST &#8599;</a>
+          </div>
+          <div class="replay" role="group" aria-label="Recorded FIFO example with an injected fault">
+            <div class="tape-head"><span>FIFO REPLAY &nbsp;//&nbsp; 100 TICKS</span><button type="button" id="replayBtn" class="plain-btn">&#9655; REPLAY</button></div>
+            <div class="tape-steps" role="group" aria-label="Select an event">
+              <button type="button" data-step="0" aria-pressed="false">11<span>ADD A</span></button>
+              <button type="button" data-step="1" aria-pressed="false">14<span>ADD B</span></button>
+              <button type="button" data-step="2" aria-pressed="true">23<span>GROW A</span></button>
+              <button type="button" data-step="3" aria-pressed="false">51<span id="finalLabel">CANCEL A</span></button>
+            </div>
+            <div class="tape-readout" aria-live="polite" aria-atomic="true">
+              <div class="tape-headers"><span>ENGINE</span><span>QUEUE / FRONT FIRST</span><span>FILLED</span></div>
+              <div class="tape-line"><span>Reference</span><span class="slots" id="refQueue"><b>B × 1</b><b>A × 2</b></span><strong id="refFill">—</strong></div>
+              <div class="tape-line"><span>Fault injected</span><span class="slots" id="bugQueue"><b>A × 2</b><b>B × 1</b></span><strong id="bugFill">—</strong></div>
+              <p id="finding">23 &nbsp; Queue order differs. Both books show three units.</p>
+            </div>
+            <div class="branch" role="group" aria-label="Choose the last event">
+              <span>FINAL EVENT</span>
+              <button type="button" data-end="cancel" aria-pressed="true">CANCEL A</button>
+              <button type="button" data-end="sell" aria-pressed="false">SELL 1</button>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -192,6 +214,10 @@
           >REPOSITORY &#8599;</a>
         </div>
 
+        <div class="run-meta reveal">
+          <span>RECORDED RUN &nbsp;//&nbsp; V0.3 PREVIEW &nbsp;·&nbsp; INDEXED &nbsp;·&nbsp; <span style="white-space:nowrap">SEED 42</span></span>
+          <a href="https://github.com/azenithtick/lob-verify-bench/tree/bb11e3012ea956e17da05186321498120d1ed9cd" target="_blank" rel="noopener noreferrer">SOURCE &nbsp;bb11e30 &#8599;</a>
+        </div>
         <!-- Tabular Metrics -->
         <div class="kpi-grid reveal">
           <div class="kpi-cell">
@@ -199,16 +225,16 @@
             <span class="kpi-label">EVENTS / RUN</span>
           </div>
           <div class="kpi-cell">
-            <span class="kpi-val">17.2k</span>
-            <span class="kpi-label">EVENTS / SEC</span>
+            <span class="kpi-val">2,315</span>
+            <span class="kpi-label">FILLS</span>
           </div>
           <div class="kpi-cell">
-            <span class="kpi-val">3.12 &micro;s</span>
-            <span class="kpi-label">P50 LATENCY</span>
+            <span class="kpi-val">5,000</span>
+            <span class="kpi-label">FIFO CHECKS</span>
           </div>
           <div class="kpi-cell">
-            <span class="kpi-val">4 / 4</span>
-            <span class="kpi-label">INVARIANTS</span>
+            <span class="kpi-val">999</span>
+            <span class="kpi-label">PREFIX CHECKS</span>
           </div>
         </div>
 
@@ -222,36 +248,79 @@
           <div class="matrix-row">
             <span class="status-dot">PASS</span>
             <span class="matrix-id">volume_conservation</span>
-            <span class="matrix-formula">&Sigma; sub = &Sigma; rest + fill + cxl</span>
+            <span class="matrix-formula">All submitted quantity accounted for</span>
           </div>
           <div class="matrix-row">
             <span class="status-dot">PASS</span>
             <span class="matrix-id">fill_queue_parity</span>
-            <span class="matrix-formula">sha256:2c498cb1...8915ffd9</span>
+            <span class="matrix-formula">5,000 / 5,000 queue checks, all fills match</span>
           </div>
           <div class="matrix-row">
             <span class="status-dot">PASS</span>
             <span class="matrix-id">prefix_causality</span>
-            <span class="matrix-formula">f(X<sub>0:t</sub>) &equiv; f(X)<sub>0:t</sub></span>
+            <span class="matrix-formula">999 / 999 proper prefixes match</span>
           </div>
         </div>
 
+        <p class="scope reveal">This run uses the <a href="https://github.com/azenithtick/lob-verify-bench/pull/2" target="_blank" rel="noopener noreferrer">v0.3 candidate</a> on one synthetic trace. The strategy saw 1,000 snapshots, one every five events. To reproduce it, check out <code>bb11e30</code>, <a href="https://github.com/azenithtick/lob-verify-bench/blob/bb11e3012ea956e17da05186321498120d1ed9cd/README.md#quickstart" target="_blank" rel="noopener noreferrer">install the package</a> and run the command below.</p>
         <!-- Minimal Copyable CLI -->
         <div class="cli-bar reveal">
           <span class="cli-prompt">$</span>
-          <code id="cliCmd">python3 -m lob_verify.cli run-suite --seed 42 --events 5000</code>
+          <code id="cliCmd">python3 -m lob_verify.cli run-suite --engine indexed --seed 42 --events 5000</code>
           <button class="copy-btn" id="copyBtn" type="button" aria-label="Copy CLI command">COPY</button>
         </div>
+        <details class="run-details reveal">
+          <summary>CORRECTNESS REPORT &nbsp;//&nbsp; JSON</summary>
+          <pre>{
+  "suite": "lob-verify-bench-v0.3",
+  "engine_name": "indexed_heap_l3_fifo",
+  "seed": 42,
+  "events": 5000,
+  "passed": true,
+  "invariants": {
+    "no_crossed_book": "PASS",
+    "volume_conservation": "PASS",
+    "fill_queue_parity": "PASS",
+    "prefix_causality": "PASS"
+  },
+  "total_fills": 2315,
+  "state_hash": "sha256:2c498cb1d4f86ffa5881ac89d44901510d373c2b19ade24ddf427a878915ffd9",
+  "audit": {
+    "seed": 42,
+    "queue": {
+      "eligible": 5000,
+      "checked": 5000,
+      "mode": "all",
+      "positions": null
+    },
+    "final_hash_match": true,
+    "prefix": {
+      "eligible": 999,
+      "checked": 999,
+      "mode": "all",
+      "positions": null,
+      "snapshot_stride": 5,
+      "snapshots": 1000,
+      "strategy_provided": true,
+      "replayed_snapshots": 499500
+    }
+  },
+  "violations": [],
+  "source_revision": "bb11e3012ea956e17da05186321498120d1ed9cd"
+}</pre>
+        </details>
       </div>
     </section>
 
     <!-- Band 4: Stark White Minimal Contact -->
-    <section id="contact" class="band band-light band-compact">
+    <section id="about" class="band band-light band-compact">
+      <span id="contact" aria-hidden="true"></span>
       <div class="container">
         <div class="contact-strip reveal">
           <div class="contact-title">
-            <span class="eyebrow-dark">03 // CONTACT</span>
+            <span class="eyebrow-dark">03 // ABOUT &amp; CONTACT</span>
             <h2>AzenithTick Research</h2>
+            <p class="research-text">Lin runs AzenithTick, an independent research project on AI and quantitative software. The next study will test whether AI agents can find and repair hidden matching errors while preserving performance.</p>
           </div>
 
           <div class="contact-links">
@@ -291,10 +360,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; 2026 AZENITHTICK RESEARCH</span>
-      <span>AZENITHTICK.DEV</span>
+      <a href="#top">BACK TO TOP &#8593;</a>
     </div>
   </footer>
 
   <script src="app.js"></script>
 </body>
 </html>
+

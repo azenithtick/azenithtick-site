@@ -41,7 +41,7 @@
     });
   }
 
-  // Deterministic live monochrome L3 order book ticker visualization
+  // Synthetic depth animation for illustration only
   const asksEl = document.getElementById("lobAsks");
   const bidsEl = document.getElementById("lobBids");
   const spreadEl = document.getElementById("lobSpreadVal");
@@ -119,8 +119,18 @@
     buildRows(bidsEl, bids, false);
     renderBook();
 
-    if (!prefersReduced) {
-      window.setInterval(function () {
+    const pauseButton = document.getElementById('pauseDepth');
+    const widget = document.querySelector('.lob-widget');
+    let paused = prefersReduced;
+    function setPause(value) {
+      paused = value;
+      pauseButton.textContent = paused ? 'PLAY' : 'PAUSE';
+      widget.classList.toggle('paused', paused);
+    }
+    setPause(paused);
+    pauseButton.addEventListener('click', () => setPause(!paused));
+    function updateDepth() {
+        if (paused || document.hidden || widget.getBoundingClientRect().bottom < 0) return;
         seq += 1;
         const target = nextRand() < 0.5 ? asks : bids;
         const idx = Math.floor(nextRand() * target.length);
@@ -130,21 +140,112 @@
           mid += nextRand() < 0.5 ? 1 : -1;
         }
         renderBook();
-      }, 650);
     }
+    window.setInterval(updateDepth, 650);
   }
 
-  // Copy CLI button
-  const copyBtn = document.getElementById("copyBtn");
-  const cliCmd = document.getElementById("cliCmd");
-  if (copyBtn && cliCmd && navigator.clipboard) {
-    copyBtn.addEventListener("click", function () {
-      navigator.clipboard.writeText(cliCmd.textContent.trim()).then(function () {
-        copyBtn.textContent = "COPIED";
-        window.setTimeout(function () {
-          copyBtn.textContent = "COPY";
-        }, 1400);
-      });
-    });
+  const navButton = document.querySelector('#menuToggle');
+  const nav = document.querySelector('#primary');
+  function toggleNav(open) {
+    navButton.setAttribute('aria-expanded', String(open));
+    navButton.textContent = open ? 'CLOSE' : 'MENU';
+    nav.classList.toggle('is-open', open);
   }
+  navButton.addEventListener('click', () => toggleNav(!nav.classList.contains('is-open')));
+  document.addEventListener('click', (event) => {
+    if (event.target !== navButton && nav.classList.contains('is-open')) toggleNav(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      toggleNav(false);
+      navButton.focus();
+    }
+  });
+
+  // Two recorded continuations of the public priority-only regression fixture.
+  const frames = {"cancel":[{"seq":11,"queues":[[[1,1]],[[1,1]]],"makers":[[],[]]},{"seq":14,"queues":[[[1,1],[2,1]],[[1,1],[2,1]]],"makers":[[],[]]},{"seq":23,"queues":[[[2,1],[1,2]],[[1,2],[2,1]]],"makers":[[],[]]},{"seq":51,"queues":[[[2,1]],[[2,1]]],"makers":[[],[]]}],"sell":[{"seq":11,"queues":[[[1,1]],[[1,1]]],"makers":[[],[]]},{"seq":14,"queues":[[[1,1],[2,1]],[[1,1],[2,1]]],"makers":[[],[]]},{"seq":23,"queues":[[[2,1],[1,2]],[[1,2],[2,1]]],"makers":[[],[]]},{"seq":51,"queues":[[[1,2]],[[1,1],[2,1]]],"makers":[[2],[1]]}]};
+  const steps = [...document.querySelectorAll('[data-step]')];
+  const endings = [...document.querySelectorAll('[data-end]')];
+  const play = document.querySelector('#replayBtn');
+  const finding = document.querySelector('#finding');
+  const labels = ['', 'A', 'B'];
+  let ending = 'cancel';
+  let timer = null;
+
+  function drawFrame(index) {
+    const frame = frames[ending][index];
+    const descriptions = [
+      'A bids for one unit at 100 ticks.',
+      'B joins A at the same price, one place behind.',
+      'Queue order differs. Both books show three units.',
+      ending === 'sell'
+        ? 'The reference fills B. The faulty engine fills A.'
+        : 'A is gone. The final books match despite the earlier error.'
+    ];
+    steps.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+    endings.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.end === ending)));
+    document.querySelector('#finalLabel').textContent = ending === 'sell' ? 'SELL 1' : 'CANCEL A';
+    ['ref', 'bug'].forEach((side, i) => {
+      const slot = document.getElementById(side + 'Queue');
+      slot.replaceChildren();
+      for (const [id, qty] of frame.queues[i]) {
+        const node = document.createElement('b');
+        node.textContent = labels[id] + ' × ' + qty;
+        slot.appendChild(node);
+      }
+      document.getElementById(side + 'Fill').textContent = labels[frame.makers[i][0]] || '—';
+    });
+    finding.textContent = frame.seq + '  /  ' + descriptions[index];
+  }
+  function stopReplay() {
+    window.clearInterval(timer);
+    timer = null;
+    play.textContent = '▷ REPLAY';
+  }
+  steps.forEach((b, i) => b.addEventListener('click', () => {
+    stopReplay();
+    drawFrame(i);
+  }));
+  endings.forEach((b) => b.addEventListener('click', () => {
+    stopReplay();
+    ending = b.dataset.end;
+    drawFrame(3);
+  }));
+  play.addEventListener('click', () => {
+    if (timer !== null) return stopReplay();
+    let index = 0;
+    drawFrame(index);
+    play.textContent = 'Ⅱ PAUSE';
+    timer = window.setInterval(() => {
+      drawFrame(++index);
+      if (index === 3) stopReplay();
+    }, 1300);
+  });
+  drawFrame(2);
+
+  // Keep the command selectable when a viewer blocks clipboard access.
+  const copyBtn = document.getElementById('copyBtn');
+  const cliCmd = document.getElementById('cliCmd');
+  let resetCopy;
+  copyBtn.addEventListener('click', async () => {
+    const selectCommand = () => {
+      const range = document.createRange();
+      range.selectNodeContents(cliCmd);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    };
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(cliCmd.textContent.trim());
+      copied = true;
+    } catch {
+      selectCommand();
+      try { copied = document.execCommand('copy'); } catch {}
+      if (copied) window.getSelection().removeAllRanges();
+    }
+    copyBtn.textContent = copied ? 'COPIED' : 'SELECTED';
+    clearTimeout(resetCopy);
+    resetCopy = setTimeout(() => { copyBtn.textContent = 'COPY'; }, 1800);
+  });
 })();
