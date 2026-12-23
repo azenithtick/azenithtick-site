@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AzenithTick Research — Deterministic Verification for Quantitative Systems</title>
+  <meta
+    name="description"
+    content="AzenithTick Research builds deterministic limit order book simulation engines, prefix-causality verification harnesses, and reproducible benchmarks for autonomous quantitative engineering."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="AzenithTick Research Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">AzenithTick Research</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#research">Research</a>
+        <a href="#harness">Verification Harness</a>
+        <a href="#telemetry">Telemetry</a>
+        <a href="#contact">Contact</a>
+        <a
+          class="nav-ext"
+          href="https://github.com/azenithtick"
+          target="_blank"
+          rel="noopener noreferrer"
+        >GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Quantitative Systems &amp; Verification Lab</p>
+        <h1 class="hero-title">
+          Deterministic verification harnesses for limit order book simulation and autonomous quantitative engineering.
+        </h1>
+        <p class="hero-subtitle">
+          AzenithTick Research is an independent technical research group focused on exact L3 market-microstructure oracles, prefix-causality auditing, and reproducible stress benchmarks for multi-step numerical optimization loops.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/azenithtick/lob-verify-bench"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Explore lob-verify-bench &#8599;</a>
+          <a class="btn btn-secondary" href="#contact">Collaborate &amp; Contact</a>
+        </div>
+
+        <div class="pipeline-card" aria-label="Verification Architecture Overview">
+          <div class="pipeline-header">
+            <span class="mono-label">VERIFICATION LOOP // LOB-VERIFY-BENCH v0.1</span>
+            <span class="status-pill">Fixed-Point Deterministic</span>
+          </div>
+          <div class="pipeline-grid">
+            <div class="stage">
+              <span class="stage-idx">01</span>
+              <h3>Bursty Order Flow</h3>
+              <p>Seeded Hawkes-style L3 arrival streams with cancel/modify races and sweeps.</p>
+            </div>
+            <div class="stage">
+              <span class="stage-idx">02</span>
+              <h3>Exact L3 Oracle</h3>
+              <p>Integer-tick FIFO price-time priority engine with strict queue-position accounting.</p>
+            </div>
+            <div class="stage">
+              <span class="stage-idx">03</span>
+              <h3>Causality Auditor</h3>
+              <p>Randomized prefix-truncation replay guaranteeing bit-identical zero look-ahead.</p>
+            </div>
+            <div class="stage">
+              <span class="stage-idx">04</span>
+              <h3>Failure Telemetry</h3>
+              <p>Structured JSON traces capturing invariant violations, drift deltas, and tail latency.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Research Areas</p>
+          <h2>Where long-horizon numerical agents silently break</h2>
+        </div>
+        <div class="three-col">
+          <article class="card">
+            <p class="mono-tag">01 / CAUSALITY</p>
+            <h3>Prefix-Causality &amp; Anti-Lookahead Auditing</h3>
+            <p>
+              Vectorized rewrites of event-driven backtests routinely leak future state through rolling-window alignment, global normalization, or same-timestamp fill ordering. We enforce bit-exact prefix invariance across randomized stream truncations.
+            </p>
+          </article>
+          <article class="card">
+            <p class="mono-tag">02 / MICROSTRUCTURE</p>
+            <h3>Fixed-Point L3 Matching &amp; Queue Parity</h3>
+            <p>
+              Real matching engines preserve queue priority on size reductions while resetting priority on size increases or repricing. Our integer-tick oracle eliminates IEEE-754 accumulation drift and verifies conservation invariants after every event.
+            </p>
+          </article>
+          <article class="card">
+            <p class="mono-tag">03 / EVALUATION</p>
+            <h3>Deterministic Frontier-Model Benchmarks</h3>
+            <p>
+              We design self-contained testbenches that grade autonomous multi-step code optimization on exact correctness, volume conservation, and per-event p99 latency—emitting machine-readable failure telemetry for iterative debugging loops.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="harness" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Open-Source Harness</p>
+          <h2>lob-verify-bench</h2>
+          <p class="section-desc">
+            A zero-dependency, deterministic verification suite for testing limit order book engines, microstructure replay kernels, and automated optimization agents.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Verification Check</th>
+                <th>Invariant Enforced</th>
+                <th>Failure Class Detected</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">no_crossed_book</td>
+                <td><code>best_bid_tick &lt; best_ask_tick</code> after every matched event</td>
+                <td>Incomplete sweep matching, stale price-level pointers</td>
+              </tr>
+              <tr>
+                <td class="mono">volume_conservation</td>
+                <td><code>submitted == resting + filled + cancelled</code>, depth &ge; 0</td>
+                <td>Double-fills, ghost liquidity, cancel-after-fill races</td>
+              </tr>
+              <tr>
+                <td class="mono">fill_queue_parity</td>
+                <td>Bit-identical fills, counterparties, and fixed-point fees vs L3 oracle</td>
+                <td>Wrong modify-priority rules, float64 PnL drift</td>
+              </tr>
+              <tr>
+                <td class="mono">prefix_causality</td>
+                <td>Identical decisions &amp; fills across random prefix cutoffs <code>t_k</code></td>
+                <td>Look-ahead bias, future-window leakage, timestamp skew</td>
+              </tr>
+              <tr>
+                <td class="mono">latency_profile</td>
+                <td>Reproducible throughput (events/s) and p50 / p95 / p99 per-event latency</td>
+                <td>Tail-latency spikes, O(N) price-level scan regressions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-bar">
+            <span>Reproducible Verification CLI</span>
+            <a
+              href="https://github.com/azenithtick/lob-verify-bench"
+              target="_blank"
+              rel="noopener noreferrer"
+            >github.com/azenithtick/lob-verify-bench &#8599;</a>
+          </div>
+          <pre><code>git clone https://github.com/azenithtick/lob-verify-bench.git
+cd lob-verify-bench
+pytest -v
+python3 -m lob_verify.cli run-suite --seed 42 --events 5000 --out telemetry_report.json</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="telemetry" class="section">
+      <div class="container split-layout">
+        <div>
+          <p class="eyebrow">Structured Telemetry</p>
+          <h2>Built for closed-loop long-horizon evaluation</h2>
+          <p class="body-copy">
+            Every failed candidate run produces a compact, deterministic JSON telemetry artifact pinpointing the exact event sequence number, invariant violated, reference-vs-candidate state diff, and cutoff index for causality leaks.
+          </p>
+          <p class="body-copy">
+            This structure lets autonomous engineering systems and research partners inspect multi-step failure boundaries without wading through unstructured logs.
+          </p>
+        </div>
+        <div class="code-panel compact">
+          <div class="code-bar">
+            <span>telemetry_report.json (excerpt)</span>
+            <span class="mono-muted">deterministic</span>
+          </div>
+          <pre><code>{
+  "suite": "lob-verify-bench-v0.1",
+  "seed": 42,
+  "events": 5000,
+  "invariants": {
+    "no_crossed_book": "PASS",
+    "volume_conservation": "PASS",
+    "fill_queue_parity": "PASS",
+    "prefix_causality": "PASS"
+  },
+  "state_hash": "sha256:2c498cb1d4f86ffa...8915ffd9"
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-contact">
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Research Inquiries &amp; Benchmark Collaboration</h2>
+          <p class="body-copy">
+            We collaborate with frontier-model research teams and quantitative systems engineers on reproducible long-horizon evaluation harnesses and microstructure benchmarks.
+          </p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-row">
+            <span class="contact-label">Research Desk</span>
+            <a class="mono" href="mailto:research@azenithtick.dev">research@azenithtick.dev</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Lead Researcher</span>
+            <a class="mono" href="mailto:lin@azenithtick.dev">lin@azenithtick.dev</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Open Source</span>
+            <a
+              class="mono"
+              href="https://github.com/azenithtick"
+              target="_blank"
+              rel="noopener noreferrer"
+            >github.com/azenithtick</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 AzenithTick Research</span>
+      <span class="mono-muted">azenithtick.dev &middot; Deterministic Quantitative Verification</span>
+    </div>
+  </footer>
+</body>
+</html>
