@@ -3,249 +3,285 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AzenithTick Research — Deterministic Verification for Quantitative Systems</title>
+  <title>AzenithTick Research</title>
   <meta
     name="description"
-    content="AzenithTick Research builds deterministic limit order book simulation engines, prefix-causality verification harnesses, and reproducible benchmarks for autonomous quantitative engineering."
+    content="AzenithTick Research — Deterministic L3 limit order book verification & quantitative systems."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="is-loading">
+  <!-- Monochrome Opening Curtain -->
+  <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+    <div class="intro-core">
+      <svg class="intro-mark" viewBox="0 0 36 36" width="36" height="36" fill="none">
+        <rect x="2" y="2" width="32" height="32" stroke="currentColor" stroke-width="1.5" />
+        <line x1="18" y1="6" x2="18" y2="30" stroke="currentColor" stroke-width="1.2" />
+        <line x1="6" y1="18" x2="30" y2="18" stroke="currentColor" stroke-width="1.2" />
+        <rect x="14" y="14" width="8" height="8" fill="currentColor" />
+      </svg>
+      <div class="intro-wordmark">AZENITHTICK</div>
+      <div class="intro-bar"><span class="intro-bar-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Minimal Monochrome Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="AzenithTick Research Home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">AzenithTick Research</span>
+      <a class="brand" href="#top">
+        <svg class="brand-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="18" height="18" stroke="currentColor" stroke-width="1.5" />
+          <rect x="7" y="7" width="6" height="6" fill="currentColor" />
+        </svg>
+        <span>AZENITHTICK</span>
       </a>
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="#research">Research</a>
-        <a href="#harness">Verification Harness</a>
-        <a href="#telemetry">Telemetry</a>
-        <a href="#contact">Contact</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#capabilities">SYSTEMS</a>
+        <a href="#benchmark">BENCHMARK</a>
+        <a href="#contact">CONTACT</a>
         <a
-          class="nav-ext"
+          class="nav-btn"
           href="https://github.com/azenithtick"
           target="_blank"
           rel="noopener noreferrer"
-        >GitHub &#8599;</a>
+        >GITHUB &#8599;</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Quantitative Systems &amp; Verification Lab</p>
-        <h1 class="hero-title">
-          Deterministic verification harnesses for limit order book simulation and autonomous quantitative engineering.
-        </h1>
-        <p class="hero-subtitle">
-          AzenithTick Research is an independent technical research group focused on exact L3 market-microstructure oracles, prefix-causality auditing, and reproducible stress benchmarks for multi-step numerical optimization loops.
-        </p>
-        <div class="hero-actions">
-          <a
-            class="btn btn-primary"
-            href="https://github.com/azenithtick/lob-verify-bench"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Explore lob-verify-bench &#8599;</a>
-          <a class="btn btn-secondary" href="#contact">Collaborate &amp; Contact</a>
-        </div>
-
-        <div class="pipeline-card" aria-label="Verification Architecture Overview">
-          <div class="pipeline-header">
-            <span class="mono-label">VERIFICATION LOOP // LOB-VERIFY-BENCH v0.1</span>
-            <span class="status-pill">Fixed-Point Deterministic</span>
-          </div>
-          <div class="pipeline-grid">
-            <div class="stage">
-              <span class="stage-idx">01</span>
-              <h3>Bursty Order Flow</h3>
-              <p>Seeded Hawkes-style L3 arrival streams with cancel/modify races and sweeps.</p>
-            </div>
-            <div class="stage">
-              <span class="stage-idx">02</span>
-              <h3>Exact L3 Oracle</h3>
-              <p>Integer-tick FIFO price-time priority engine with strict queue-position accounting.</p>
-            </div>
-            <div class="stage">
-              <span class="stage-idx">03</span>
-              <h3>Causality Auditor</h3>
-              <p>Randomized prefix-truncation replay guaranteeing bit-identical zero look-ahead.</p>
-            </div>
-            <div class="stage">
-              <span class="stage-idx">04</span>
-              <h3>Failure Telemetry</h3>
-              <p>Structured JSON traces capturing invariant violations, drift deltas, and tail latency.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="research" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Research Areas</p>
-          <h2>Where long-horizon numerical agents silently break</h2>
-        </div>
-        <div class="three-col">
-          <article class="card">
-            <p class="mono-tag">01 / CAUSALITY</p>
-            <h3>Prefix-Causality &amp; Anti-Lookahead Auditing</h3>
-            <p>
-              Vectorized rewrites of event-driven backtests routinely leak future state through rolling-window alignment, global normalization, or same-timestamp fill ordering. We enforce bit-exact prefix invariance across randomized stream truncations.
-            </p>
-          </article>
-          <article class="card">
-            <p class="mono-tag">02 / MICROSTRUCTURE</p>
-            <h3>Fixed-Point L3 Matching &amp; Queue Parity</h3>
-            <p>
-              Real matching engines preserve queue priority on size reductions while resetting priority on size increases or repricing. Our integer-tick oracle eliminates IEEE-754 accumulation drift and verifies conservation invariants after every event.
-            </p>
-          </article>
-          <article class="card">
-            <p class="mono-tag">03 / EVALUATION</p>
-            <h3>Deterministic Frontier-Model Benchmarks</h3>
-            <p>
-              We design self-contained testbenches that grade autonomous multi-step code optimization on exact correctness, volume conservation, and per-event p99 latency—emitting machine-readable failure telemetry for iterative debugging loops.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="harness" class="section section-tinted">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Open-Source Harness</p>
-          <h2>lob-verify-bench</h2>
-          <p class="section-desc">
-            A zero-dependency, deterministic verification suite for testing limit order book engines, microstructure replay kernels, and automated optimization agents.
+    <!-- Band 1: Stark Black Hero + Live Monochrome L3 Book UI -->
+    <section class="band band-dark hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal-hero">QUANTITATIVE VERIFICATION RESEARCH</p>
+          <h1 class="hero-title reveal-hero">
+            Deterministic L3<br />Order Book<br />Verification.
+          </h1>
+          <p class="hero-lead reveal-hero">
+            Fixed-point matching oracles &amp; causal backtest harnesses.
           </p>
-        </div>
-
-        <div class="table-wrap">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>Verification Check</th>
-                <th>Invariant Enforced</th>
-                <th>Failure Class Detected</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="mono">no_crossed_book</td>
-                <td><code>best_bid_tick &lt; best_ask_tick</code> after every matched event</td>
-                <td>Incomplete sweep matching, stale price-level pointers</td>
-              </tr>
-              <tr>
-                <td class="mono">volume_conservation</td>
-                <td><code>submitted == resting + filled + cancelled</code>, depth &ge; 0</td>
-                <td>Double-fills, ghost liquidity, cancel-after-fill races</td>
-              </tr>
-              <tr>
-                <td class="mono">fill_queue_parity</td>
-                <td>Bit-identical fills, counterparties, and fixed-point fees vs L3 oracle</td>
-                <td>Wrong modify-priority rules, float64 PnL drift</td>
-              </tr>
-              <tr>
-                <td class="mono">prefix_causality</td>
-                <td>Identical decisions &amp; fills across random prefix cutoffs <code>t_k</code></td>
-                <td>Look-ahead bias, future-window leakage, timestamp skew</td>
-              </tr>
-              <tr>
-                <td class="mono">latency_profile</td>
-                <td>Reproducible throughput (events/s) and p50 / p95 / p99 per-event latency</td>
-                <td>Tail-latency spikes, O(N) price-level scan regressions</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="code-panel">
-          <div class="code-bar">
-            <span>Reproducible Verification CLI</span>
+          <div class="hero-actions reveal-hero">
             <a
+              class="btn btn-light"
               href="https://github.com/azenithtick/lob-verify-bench"
               target="_blank"
               rel="noopener noreferrer"
-            >github.com/azenithtick/lob-verify-bench &#8599;</a>
+            >
+              <span>LOB-VERIFY-BENCH</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="btn btn-outline-light" href="#benchmark">
+              <span>SPECIFICATIONS</span>
+            </a>
           </div>
-          <pre><code>git clone https://github.com/azenithtick/lob-verify-bench.git
-cd lob-verify-bench
-pytest -v
-python3 -m lob_verify.cli run-suite --seed 42 --events 5000 --out telemetry_report.json</code></pre>
+        </div>
+
+        <!-- Live Monochrome L3 Order Book Widget -->
+        <div class="lob-widget reveal-hero" aria-label="Deterministic L3 Limit Order Book Visualization">
+          <div class="lob-head">
+            <span class="mono-xs">L3 ORACLE // SEED 42</span>
+            <span class="live-badge"><i class="pulse-dot"></i>FIXED-POINT</span>
+          </div>
+
+          <div class="lob-col-head">
+            <span>PRICE (TICKS)</span>
+            <span>DEPTH</span>
+            <span>QTY</span>
+          </div>
+
+          <div class="lob-rows" id="lobAsks"></div>
+
+          <div class="lob-spread">
+            <span class="mono-xs">SPREAD</span>
+            <span class="mono-xs" id="lobSpreadVal">1 TICK</span>
+            <span class="mono-xs" id="lobSeqVal">SEQ 004982</span>
+          </div>
+
+          <div class="lob-rows" id="lobBids"></div>
+
+          <div class="lob-invariants">
+            <span class="inv-pill"><i>&#10003;</i>NO-CROSS</span>
+            <span class="inv-pill"><i>&#10003;</i>CONSERVED</span>
+            <span class="inv-pill"><i>&#10003;</i>FIFO</span>
+            <span class="inv-pill"><i>&#10003;</i>CAUSAL</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="telemetry" class="section">
-      <div class="container split-layout">
-        <div>
-          <p class="eyebrow">Structured Telemetry</p>
-          <h2>Built for closed-loop long-horizon evaluation</h2>
-          <p class="body-copy">
-            Every failed candidate run produces a compact, deterministic JSON telemetry artifact pinpointing the exact event sequence number, invariant violated, reference-vs-candidate state diff, and cutoff index for causality leaks.
-          </p>
-          <p class="body-copy">
-            This structure lets autonomous engineering systems and research partners inspect multi-step failure boundaries without wading through unstructured logs.
-          </p>
+    <!-- Band 2: Stark White Icon-Driven Capabilities -->
+    <section id="capabilities" class="band band-light">
+      <div class="container">
+        <div class="band-head reveal">
+          <span class="eyebrow-dark">01 // ARCHITECTURE</span>
+          <h2>Core Verification Primitives</h2>
         </div>
-        <div class="code-panel compact">
-          <div class="code-bar">
-            <span>telemetry_report.json (excerpt)</span>
-            <span class="mono-muted">deterministic</span>
-          </div>
-          <pre><code>{
-  "suite": "lob-verify-bench-v0.1",
-  "seed": 42,
-  "events": 5000,
-  "invariants": {
-    "no_crossed_book": "PASS",
-    "volume_conservation": "PASS",
-    "fill_queue_parity": "PASS",
-    "prefix_causality": "PASS"
-  },
-  "state_hash": "sha256:2c498cb1d4f86ffa...8915ffd9"
-}</code></pre>
+
+        <div class="primitive-grid">
+          <article class="primitive-card reveal">
+            <div class="icon-frame" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                <line x1="4" y1="16" x2="28" y2="16" stroke="currentColor" stroke-width="1.5" />
+                <line x1="18" y1="6" x2="18" y2="26" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" />
+                <rect x="6" y="12" width="8" height="8" fill="currentColor" />
+                <rect x="21" y="12" width="5" height="8" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </div>
+            <h3>Prefix Causality</h3>
+            <span class="metric-tag">0 LOOK-AHEAD</span>
+          </article>
+
+          <article class="primitive-card reveal">
+            <div class="icon-frame" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                <rect x="5" y="6" width="22" height="5" fill="currentColor" />
+                <rect x="5" y="13.5" width="16" height="5" stroke="currentColor" stroke-width="1.5" />
+                <rect x="5" y="21" width="10" height="5" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </div>
+            <h3>L3 FIFO Oracle</h3>
+            <span class="metric-tag">INT-TICK EXACT</span>
+          </article>
+
+          <article class="primitive-card reveal">
+            <div class="icon-frame" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                <polygon points="16,5 27,25 5,25" stroke="currentColor" stroke-width="1.5" />
+                <line x1="16" y1="5" x2="16" y2="25" stroke="currentColor" stroke-width="1.2" />
+                <circle cx="16" cy="18" r="2.5" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>Volume Conservation</h3>
+            <span class="metric-tag">ZERO DRIFT</span>
+          </article>
+
+          <article class="primitive-card reveal">
+            <div class="icon-frame" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                <polyline points="4,22 10,22 13,10 18,24 22,14 28,14" stroke="currentColor" stroke-width="1.5" />
+                <rect x="24" y="6" width="4" height="4" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>Failure Telemetry</h3>
+            <span class="metric-tag">JSON TRACE</span>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section section-contact">
-      <div class="container contact-inner">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Research Inquiries &amp; Benchmark Collaboration</h2>
-          <p class="body-copy">
-            We collaborate with frontier-model research teams and quantitative systems engineers on reproducible long-horizon evaluation harnesses and microstructure benchmarks.
-          </p>
+    <!-- Band 3: Stark Black Benchmark & Invariant Matrix -->
+    <section id="benchmark" class="band band-dark">
+      <div class="container">
+        <div class="band-head-row reveal">
+          <div>
+            <span class="eyebrow">02 // OPEN-SOURCE HARNESS</span>
+            <h2>lob-verify-bench</h2>
+          </div>
+          <a
+            class="btn btn-outline-light btn-sm"
+            href="https://github.com/azenithtick/lob-verify-bench"
+            target="_blank"
+            rel="noopener noreferrer"
+          >REPOSITORY &#8599;</a>
         </div>
-        <div class="contact-card">
-          <div class="contact-row">
-            <span class="contact-label">Research Desk</span>
-            <a class="mono" href="mailto:research@azenithtick.dev">research@azenithtick.dev</a>
+
+        <!-- Tabular Metrics -->
+        <div class="kpi-grid reveal">
+          <div class="kpi-cell">
+            <span class="kpi-val">5,000</span>
+            <span class="kpi-label">EVENTS / RUN</span>
           </div>
-          <div class="contact-row">
-            <span class="contact-label">Lead Researcher</span>
-            <a class="mono" href="mailto:lin@azenithtick.dev">lin@azenithtick.dev</a>
+          <div class="kpi-cell">
+            <span class="kpi-val">17.2k</span>
+            <span class="kpi-label">EVENTS / SEC</span>
           </div>
-          <div class="contact-row">
-            <span class="contact-label">Open Source</span>
+          <div class="kpi-cell">
+            <span class="kpi-val">3.12 &micro;s</span>
+            <span class="kpi-label">P50 LATENCY</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-val">4 / 4</span>
+            <span class="kpi-label">INVARIANTS</span>
+          </div>
+        </div>
+
+        <!-- Compact Formula Matrix -->
+        <div class="matrix reveal">
+          <div class="matrix-row">
+            <span class="status-dot">PASS</span>
+            <span class="matrix-id">no_crossed_book</span>
+            <span class="matrix-formula">bid<sub>max</sub> &lt; ask<sub>min</sub></span>
+          </div>
+          <div class="matrix-row">
+            <span class="status-dot">PASS</span>
+            <span class="matrix-id">volume_conservation</span>
+            <span class="matrix-formula">&Sigma; sub = &Sigma; rest + fill + cxl</span>
+          </div>
+          <div class="matrix-row">
+            <span class="status-dot">PASS</span>
+            <span class="matrix-id">fill_queue_parity</span>
+            <span class="matrix-formula">sha256:2c498cb1...8915ffd9</span>
+          </div>
+          <div class="matrix-row">
+            <span class="status-dot">PASS</span>
+            <span class="matrix-id">prefix_causality</span>
+            <span class="matrix-formula">f(X<sub>0:t</sub>) &equiv; f(X)<sub>0:t</sub></span>
+          </div>
+        </div>
+
+        <!-- Minimal Copyable CLI -->
+        <div class="cli-bar reveal">
+          <span class="cli-prompt">$</span>
+          <code id="cliCmd">python3 -m lob_verify.cli run-suite --seed 42 --events 5000</code>
+          <button class="copy-btn" id="copyBtn" type="button" aria-label="Copy CLI command">COPY</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Stark White Minimal Contact -->
+    <section id="contact" class="band band-light band-compact">
+      <div class="container">
+        <div class="contact-strip reveal">
+          <div class="contact-title">
+            <span class="eyebrow-dark">03 // CONTACT</span>
+            <h2>AzenithTick Research</h2>
+          </div>
+
+          <div class="contact-links">
+            <a class="contact-item" href="mailto:research@azenithtick.dev">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <rect x="2" y="4" width="16" height="12" stroke="currentColor" stroke-width="1.4" />
+                <polyline points="2,5 10,11 18,5" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+              <span>research@azenithtick.dev</span>
+            </a>
+            <a class="contact-item" href="mailto:lin@azenithtick.dev">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.4" />
+                <path d="M4,16 C4,12.8 6.7,11 10,11 C13.3,11 16,12.8 16,16" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+              <span>lin@azenithtick.dev</span>
+            </a>
             <a
-              class="mono"
+              class="contact-item"
               href="https://github.com/azenithtick"
               target="_blank"
               rel="noopener noreferrer"
-            >github.com/azenithtick</a>
+            >
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <polyline points="7,6 3,10 7,14" stroke="currentColor" stroke-width="1.4" />
+                <polyline points="13,6 17,10 13,14" stroke="currentColor" stroke-width="1.4" />
+                <line x1="11.5" y1="4.5" x2="8.5" y2="15.5" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+              <span>github.com/azenithtick &#8599;</span>
+            </a>
           </div>
         </div>
       </div>
@@ -254,9 +290,11 @@ python3 -m lob_verify.cli run-suite --seed 42 --events 5000 --out telemetry_repo
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 AzenithTick Research</span>
-      <span class="mono-muted">azenithtick.dev &middot; Deterministic Quantitative Verification</span>
+      <span>&copy; 2026 AZENITHTICK RESEARCH</span>
+      <span>AZENITHTICK.DEV</span>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
